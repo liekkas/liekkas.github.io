@@ -1,1 +1,801 @@
-<!DOCTYPE html><html><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1"><meta name=renderer content=webkit><meta name=force-rendering content=webkit><title>还真小驿</title><link rel="shortcut icon" type=image/x-icon href=static/imgs/favicon.ico><link href=static/css/animate.min.css rel=stylesheet><link href=/static/css/app.ceb18fa64a55f675f8d6ea26b5a40579.css rel=stylesheet></head><body><div id=app></div><script type=text/javascript src=/static/js/manifest.0e24949730ed24460a90.js></script><script type=text/javascript src=/static/js/vendor.8d57da96a2e0c00574ec.js></script><script type=text/javascript src=/static/js/app.548024b7dd6b7614cda7.js></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d0e" />
+    <meta
+      name="description"
+      content="归处 HEARTH · 一个鹰角风格的个人终端：收录家庭档案、古典诗词与私人随想。此心安处，是吾乡。"
+    />
+    <meta property="og:title" content="归处 HEARTH · 个人终端" />
+    <meta property="og:description" content="把一家人的灯火、读过的诗和无人可说的念头，收进一台只属于自己的终端。" />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffd400'/%3E%3Cpath d='M16 12h10v15h12V12h10v40H38V36H26v16H16z' fill='%230b0d0e'/%3E%3C/svg%3E"
+    />
+    <title>归处 HEARTH · 个人终端｜此心安处，是吾乡。</title>
+    <noscript>
+      <style>.preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}</style>
+    </noscript>
+    <script type="module" crossorigin src="./assets/index-CzmwMA3O.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DtgoFQk6.css">
+  </head>
+  <body>
+    <!-- 启动画面 -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="pre-inner">
+        <div class="pre-top">
+          <span>HEARTH OS <i>/</i> V1.0.0</span>
+          <span id="prePct">000</span>
+        </div>
+        <div class="pre-word">HEARTH</div>
+        <div class="pre-bar"><span id="preBar"></span></div>
+        <div class="pre-bottom">
+          <span>正在接入归处终端<i class="pre-dots">...</i></span>
+          <span>FAMILY · POETRY · REFLECTIONS</span>
+        </div>
+      </div>
+    </div>
+
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <!-- 终端进度（随栏目切换推进） -->
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+    <div class="app" id="app">
+    <!-- 顶部导航 -->
+    <header class="site-header" id="siteHeader">
+      <a class="brand" href="#home" aria-label="归处终端 · 返回首页">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-text">
+          <strong>归处</strong>
+          <small>HEARTH TERMINAL</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#home" data-nav="home" class="is-active"><i>00</i><span>首页<small>HOME</small></span></a>
+        <a href="#family" data-nav="family"><i>01</i><span>家庭<small>FAMILY</small></span></a>
+        <a href="#poetry" data-nav="poetry"><i>02</i><span>诗词<small>VERSE</small></span></a>
+        <a href="#log" data-nav="log"><i>03</i><span>随想<small>LOG</small></span></a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="开启环境音效">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sound-label">SOUND <b id="soundState">OFF</b></span>
+        </button>
+        <a class="header-cta" href="#archive" data-nav="archive">
+          <span>档案</span>
+          <small>ARCHIVE</small>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="打开导航菜单"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="移动端导航">
+        <a href="#home" data-menu-link><i>00</i><span>首页<small>HOME / 个人终端</small></span></a>
+        <a href="#family" data-menu-link><i>01</i><span>家庭<small>FAMILY / 家庭档案</small></span></a>
+        <a href="#poetry" data-menu-link><i>02</i><span>诗词<small>VERSE / 诗笺藏本</small></span></a>
+        <a href="#log" data-menu-link><i>03</i><span>随想<small>LOG / 个人随想</small></span></a>
+        <a href="#archive" data-menu-link><i>04</i><span>档案<small>ARCHIVE / 操作员档案</small></span></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <div><small>LOCAL TIME</small><b id="menuClock">00:00:00</b></div>
+        <p>此心安处，是吾乡。<br />HEARTH TERMINAL · NO TRACKERS</p>
+      </div>
+    </div>
+
+    <main id="main" class="stage">
+      <!-- ================================================================ -->
+      <!-- 00 · 首页 Home                                                   -->
+      <!-- ================================================================ -->
+      <section
+        id="home"
+        class="view hero is-active"
+        data-theme="light"
+        data-section="home"
+        data-view="home"
+        aria-label="首页"
+      >
+        <div class="hero-bg" aria-hidden="true">
+          <img
+            id="heroImg"
+            src="./assets/hero-hearth-DRYeyjXZ.webp"
+            alt=""
+            width="1920"
+            height="1016"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="hero-veil" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="hero-meta reveal">
+              <i class="pulse-dot" aria-hidden="true"></i>
+              <span>PERSONAL ARCHIVE</span><span class="slash">//</span><span>FILE NO. HT-2026-001</span>
+            </p>
+
+            <h1 class="hero-wordmark" aria-label="HEARTH">
+              <span class="wm-tick" aria-hidden="true"></span>
+              <span class="wm-text" aria-hidden="true">HEARTH</span>
+            </h1>
+
+            <div class="hero-title-row reveal">
+              <span class="hazard" aria-hidden="true"></span>
+              <strong class="hero-cn">归处 · 个人终端</strong>
+              <span class="hero-en">FAMILY / POETRY / REFLECTIONS</span>
+            </div>
+
+            <p class="hero-tagline reveal">此心安处，<em>是吾乡。</em></p>
+            <p class="hero-lead reveal">
+              把一家人的灯火、读过的诗和无人可说的念头，<br />
+              收进一台只属于自己的终端。
+            </p>
+
+            <div class="hero-actions reveal">
+              <a class="btn btn-yellow btn-enter" href="#family">
+                <span class="btn-play" aria-hidden="true"></span>
+                <span class="btn-label">进入终端</span>
+                <span class="btn-key">ENTER</span>
+                <span class="btn-chevrons" aria-hidden="true">»</span>
+              </a>
+              <a class="btn btn-ghost" href="#archive">
+                <span class="btn-label">操作员档案</span>
+                <span class="btn-en">PROFILE</span>
+              </a>
+            </div>
+
+            <dl class="hero-readout reveal">
+              <div>
+                <dt>LOCAL TIME</dt>
+                <dd id="heroClock">00:00:00</dd>
+              </div>
+              <div>
+                <dt>DATE</dt>
+                <dd id="heroDate">2026.12.16</dd>
+              </div>
+              <div>
+                <dt>SIGNAL</dt>
+                <dd class="ok"><i aria-hidden="true"></i>HOME / STABLE</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-hud" aria-hidden="true">
+            <div class="orbit-badge">
+              <svg viewBox="0 0 220 220" role="presentation">
+                <defs>
+                  <path id="orbitPath" d="M110,110 m -82,0 a 82,82 0 1,1 164,0 a 82,82 0 1,1 -164,0" />
+                </defs>
+                <circle cx="110" cy="110" r="104" class="ob-ring" />
+                <circle cx="110" cy="110" r="66" class="ob-dash" />
+                <g class="ob-spin">
+                  <text>
+                    <textPath href="#orbitPath" startOffset="0%">
+                      HEARTH ARCHIVE · FAMILY · POETRY · MEMORY · HOME ·
+                    </textPath>
+                  </text>
+                </g>
+                <path d="M110 84 L116 110 L142 116 L116 122 L110 148 L104 122 L78 116 L104 110 Z" class="ob-star" />
+                <circle cx="110" cy="116" r="7" class="ob-core" />
+              </svg>
+            </div>
+            <div class="hud-spec hud-spec-a">
+              <small>ARCHIVE / 001</small>
+              <b>归处</b>
+              <span>HOMESTEAD ONLINE</span>
+            </div>
+            <div class="hud-spec hud-spec-b">
+              <span>03 FILES</span><span>06 POEMS</span><span>06 LOGS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-dock" aria-label="终端索引">
+          <div class="dock-label">
+            <span class="crosshair" aria-hidden="true">⌖</span>
+            <div><strong>终端索引</strong><small>INDEX / SELECT</small></div>
+          </div>
+          <nav class="dock-track" aria-label="页面索引">
+            <span class="dock-line" aria-hidden="true"></span>
+            <a href="#home" data-dock="home" class="is-active"><i class="diamond"></i><span class="dock-no">00</span><b>首页</b></a>
+            <a href="#family" data-dock="family"><i class="diamond"></i><span class="dock-no">01</span><b>家庭</b></a>
+            <a href="#poetry" data-dock="poetry"><i class="diamond"></i><span class="dock-no">02</span><b>诗词</b></a>
+            <a href="#log" data-dock="log"><i class="diamond"></i><span class="dock-no">03</span><b>随想</b></a>
+            <a href="#archive" data-dock="archive"><i class="diamond"></i><span class="dock-no">04</span><b>档案</b></a>
+          </nav>
+          <div class="dock-meta">
+            <span>SELECT TO EXPLORE</span>
+            <span class="scroll-pulse" aria-hidden="true">↓</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 01 · 家庭档案                                                    -->
+      <!-- ================================================================ -->
+      <section
+        id="family"
+        class="view section family"
+        data-theme="light"
+        data-section="family"
+        data-view="family"
+        aria-labelledby="familyTitle"
+        aria-hidden="true"
+        inert
+      >
+        <div class="section-inner">
+          <header class="section-head">
+            <div class="section-head-main reveal">
+              <span class="section-no" aria-hidden="true">01</span>
+              <div>
+                <p class="section-kicker">FAMILY ARCHIVE <span>//</span> FILE 01</p>
+                <h2 class="section-title" id="familyTitle">家庭档案<span class="title-dot">。</span></h2>
+              </div>
+            </div>
+            <div class="section-head-side reveal">
+              <p class="section-desc">
+                如果把家当成一台精密运转的机器——有人负责承重，有人负责补给，有人负责把一切悄悄记下来。
+              </p>
+              <p class="section-micro"><i></i>HOME NETWORK / 04 NODES ONLINE / WARMTH 98%</p>
+            </div>
+          </header>
+
+          <div class="family-top">
+            <figure class="family-visual reveal">
+              <div class="visual-frame">
+                <img
+                  src="./assets/family-dinner-lhcyG1of.webp"
+                  alt="暖黄色灯光下，一家三口围坐在小小的厨房餐桌前吃晚饭，窗外是雨后的城市灯火"
+                  width="1600"
+                  height="1003"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="visual-topline">
+                  <span><i class="rec-dot" aria-hidden="true"></i>LIVE ARCHIVE</span>
+                  <span>SCENE 01 / 19:42</span>
+                </div>
+                <span class="corner corner-tl" aria-hidden="true"></span>
+                <span class="corner corner-tr" aria-hidden="true"></span>
+                <span class="corner corner-bl" aria-hidden="true"></span>
+                <span class="corner corner-br" aria-hidden="true"></span>
+                <div class="visual-badge">
+                  <small>WARMTH</small>
+                  <b>98%</b>
+                  <span>灯火稳定</span>
+                </div>
+                <figcaption class="visual-caption">
+                  <span class="cap-no">01</span>
+                  <p>镜头之外，是每天重复的那句：<strong>“洗手，吃饭。”</strong></p>
+                  <small>HOME / KITCHEN / DINNER</small>
+                </figcaption>
+              </div>
+              <div class="visual-foot">
+                <span>FIG. 01 — 晚饭时间，家里最小的那张桌子</span>
+                <span>CAM-01 / 2026</span>
+              </div>
+            </figure>
+
+            <div class="family-panel reveal">
+              <div class="panel-head">
+                <span><i class="pulse-dot" aria-hidden="true"></i>HOME NETWORK</span>
+                <span id="memberCount">04 NODES / ONLINE</span>
+              </div>
+              <div class="member-tabs" id="memberTabs" role="tablist" aria-label="家庭成员"></div>
+              <div class="member-detail" id="memberDetail" role="tabpanel" tabindex="0" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="protocols">
+            <div class="protocols-head reveal">
+              <p class="section-kicker">HOUSE PROTOCOLS <span>//</span> 三条不成文的约定</p>
+              <h3>这个家，是靠这些小事运转的。</h3>
+            </div>
+            <div class="protocol-grid">
+              <article class="protocol-card reveal">
+                <div class="protocol-top"><span>P-01</span><small>LIGHT PROTOCOL</small></div>
+                <h4>灯亮着，就有人等。</h4>
+                <p>无论多晚回家，客厅总留一盏灯。那是这个家最古老、也最准的定位系统。</p>
+                <span class="protocol-mark" aria-hidden="true">01</span>
+              </article>
+              <article class="protocol-card reveal">
+                <div class="protocol-top"><span>P-02</span><small>DINNER PROTOCOL</small></div>
+                <h4>饭桌上，不急着讲道理。</h4>
+                <p>先吃饭，再说话。很多当时觉得过不去的坎，在热汤面前会自己变小。</p>
+                <span class="protocol-mark" aria-hidden="true">02</span>
+              </article>
+              <article class="protocol-card reveal">
+                <div class="protocol-top"><span>P-03</span><small>SIGNAL PROTOCOL</small></div>
+                <h4>出门说一声，到了报平安。</h4>
+                <p>六个字，是家人之间最短的通信协议，也是最长情的牵挂。</p>
+                <span class="protocol-mark" aria-hidden="true">03</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 02 · 诗词存档                                                    -->
+      <!-- ================================================================ -->
+      <section
+        id="poetry"
+        class="view section poetry"
+        data-theme="dark"
+        data-section="poetry"
+        data-view="poetry"
+        aria-labelledby="poetryTitle"
+        aria-hidden="true"
+        inert
+      >
+        <div class="poetry-bg" aria-hidden="true">
+          <img
+            src="./assets/poetry-river-DajGvQ0L.webp"
+            alt=""
+            width="1600"
+            height="1003"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <span class="poetry-watermark" aria-hidden="true">VERSE</span>
+
+        <div class="section-inner">
+          <header class="section-head section-head--light">
+            <div class="section-head-main reveal">
+              <span class="section-no" aria-hidden="true">02</span>
+              <div>
+                <p class="section-kicker">VERSE ARCHIVE <span>//</span> FILE 02</p>
+                <h2 class="section-title" id="poetryTitle">诗词存档<span class="title-dot">。</span></h2>
+              </div>
+            </div>
+            <div class="section-head-side reveal">
+              <p class="section-desc">
+                读过的诗，会在某个时刻替你说话。六首关于归途、灯火与亲人的旧诗，写于几百年前，却比我们更懂得说想念。
+              </p>
+              <p class="section-micro"><i></i>06 POEMS / 03 MOODS / PAPER EDITION</p>
+            </div>
+          </header>
+
+          <div class="poetry-layout">
+            <aside class="poetry-side reveal">
+              <div class="filter-row" id="poemFilters" role="group" aria-label="按主题筛选诗篇"></div>
+
+              <ol class="poem-list" id="poemList" aria-label="诗篇列表"></ol>
+
+              <div class="poem-note">
+                <div class="note-head">
+                  <span>笺注 / NOTES</span>
+                  <span>NO. <b id="poemNo">01</b></span>
+                </div>
+                <p id="poemNote"></p>
+                <div class="poem-keywords" id="poemKeywords"></div>
+              </div>
+
+              <div class="poetry-controls">
+                <div class="poetry-nav">
+                  <button class="btn btn-outline-light" id="prevPoem" type="button" aria-label="上一首诗">
+                    <span aria-hidden="true">←</span> 上一首
+                  </button>
+                  <span class="poem-counter"><b id="poemIndex">01</b> / <span id="poemTotal">06</span></span>
+                  <button class="btn btn-outline-light" id="nextPoem" type="button" aria-label="下一首诗">
+                    下一首 <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+                <button class="btn btn-yellow btn-draw" id="drawPoem" type="button">
+                  <span class="draw-icon" aria-hidden="true">✦</span>
+                  <span class="btn-label">抽取今日诗签</span>
+                  <small>DRAW</small>
+                </button>
+              </div>
+            </aside>
+
+            <div class="poem-stage reveal">
+              <div class="poem-backplate" aria-hidden="true"></div>
+              <article class="poem-sheet" id="poemSheet" aria-live="polite" aria-atomic="true"></article>
+              <div class="poem-stage-foot">
+                <span><i aria-hidden="true">◆</i> 诗笺 · 归处藏本</span>
+                <span>← → 切换诗篇 / 点击“抽取今日诗签”随机翻页</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 03 · 个人随想                                                    -->
+      <!-- ================================================================ -->
+      <section
+        id="log"
+        class="view section log"
+        data-theme="dark"
+        data-section="log"
+        data-view="log"
+        aria-labelledby="logTitle"
+        aria-hidden="true"
+        inert
+      >
+        <div class="log-glow" aria-hidden="true"></div>
+        <div class="section-inner">
+          <header class="section-head section-head--light">
+            <div class="section-head-main reveal">
+              <span class="section-no" aria-hidden="true">03</span>
+              <div>
+                <p class="section-kicker">THOUGHT LOG <span>//</span> FILE 03</p>
+                <h2 class="section-title" id="logTitle">个人随想<span class="title-dot">。</span></h2>
+              </div>
+            </div>
+            <div class="section-head-side reveal">
+              <p class="section-desc">
+                一些没有结论的句子，被留在这里。点击任意一条展开阅读；你也可以写下自己的随想——它只会保存在当前浏览器里。
+              </p>
+              <p class="section-micro"><i></i>LOCAL-FIRST JOURNAL / NO CLOUD / NO TRACKING</p>
+            </div>
+          </header>
+
+          <div class="log-layout">
+            <div class="log-main">
+              <div class="log-toolbar reveal">
+                <div class="filter-row filter-row--dark" id="logFilters" role="group" aria-label="按分类筛选随想"></div>
+                <div class="log-tools">
+                  <label class="search-box" for="logSearch">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input id="logSearch" type="search" placeholder="搜索标题或正文…" autocomplete="off" aria-label="搜索随想" />
+                    <kbd>/</kbd>
+                  </label>
+                  <button class="btn btn-yellow btn-compose" id="openComposer" type="button">
+                    <span class="plus" aria-hidden="true">＋</span>
+                    <span class="btn-label">新建随想</span>
+                    <small>WRITE</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="log-list" id="logList"></div>
+
+              <div class="log-empty" id="logEmpty" hidden>
+                <span class="empty-mark" aria-hidden="true">∅</span>
+                <p>没有找到匹配的随想。<br />换一个关键词，或者把筛选清空。</p>
+                <button class="btn btn-outline-light" id="resetLogFilter" type="button">清除筛选</button>
+              </div>
+            </div>
+
+            <aside class="log-aside reveal" aria-label="此刻状态">
+              <figure class="now-media">
+                <img
+                  src="./assets/thoughts-night-tQZ3TPjk.webp"
+                  alt="深夜雨窗前的书桌：台灯、热茶、摊开的空白笔记本，以及窗外远处的城市灯火"
+                  width="1600"
+                  height="1003"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="now-media-top">
+                  <span class="live-tag"><i aria-hidden="true"></i>NOW</span>
+                  <span>NIGHT DESK / 23:48</span>
+                </div>
+                <figcaption>窗外有雨，屋里有一盏灯。</figcaption>
+              </figure>
+
+              <div class="now-card">
+                <div class="now-head">
+                  <span>此刻 · RIGHT NOW</span>
+                  <span id="asideClock">--:--</span>
+                </div>
+                <p class="now-quote">“把今天过好，<br />河会自己找到方向。”</p>
+                <dl class="now-status">
+                  <div><dt>STATUS</dt><dd>清醒，但想早点睡</dd></div>
+                  <div><dt>WEATHER</dt><dd>窗外有雨 / 心里有灯</dd></div>
+                  <div>
+                    <dt>ARCHIVE</dt>
+                    <dd><span id="logCount">06</span> 条存档 / <span id="localCount">00</span> 条本机</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="aside-note">
+                <span class="note-tag">NOTE</span>
+                <p>随想默认只保存在这台设备。清理浏览器数据前，记得把想留下的文字复制走。</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 04 · 操作员档案                                                  -->
+      <!-- ================================================================ -->
+      <section
+        id="archive"
+        class="view section archive"
+        data-theme="light"
+        data-section="archive"
+        data-view="archive"
+        aria-labelledby="archiveTitle"
+        aria-hidden="true"
+        inert
+      >
+        <span class="archive-watermark" aria-hidden="true">ARCHIVE</span>
+        <div class="section-inner">
+          <header class="section-head">
+            <div class="section-head-main reveal">
+              <span class="section-no" aria-hidden="true">04</span>
+              <div>
+                <p class="section-kicker">OPERATOR FILE <span>//</span> FILE 04</p>
+                <h2 class="section-title" id="archiveTitle">操作员档案<span class="title-dot">。</span></h2>
+              </div>
+            </div>
+            <div class="section-head-side reveal">
+              <p class="section-desc">
+                一台不联网的私人终端，一位住在页面里的记录员。证件可以翻面，就像这个站点一样，正面是秩序，背面是心事。
+              </p>
+              <p class="section-micro"><i></i>HEARTH TERMINAL / ACCESS LEVEL: FAMILY &amp; FRIENDS</p>
+            </div>
+          </header>
+
+          <div class="archive-layout">
+            <div class="archive-card-col reveal">
+              <div class="id-stage" id="idStage">
+                <div
+                  class="id-card"
+                  id="idCard"
+                  tabindex="0"
+                  role="button"
+                  aria-pressed="false"
+                  aria-label="归处终端操作员通行证，点击或按 F 键翻面"
+                >
+                  <div class="id-card-inner">
+                    <!-- 正面 -->
+                    <div class="id-face id-front">
+                      <div class="id-top">
+                        <div class="id-brand">
+                          <span class="id-logo" aria-hidden="true">H</span>
+                          <div><b>归处终端</b><small>HEARTH TERMINAL</small></div>
+                        </div>
+                        <div class="id-type"><b>OPERATOR PASS</b><small>操作员通行证</small></div>
+                      </div>
+
+                      <div class="id-main">
+                        <div class="id-photo" aria-hidden="true">
+                          <span class="id-photo-grid"></span>
+                          <span class="id-photo-scan"></span>
+                          <b>H</b>
+                          <small>HT-001</small>
+                        </div>
+                        <div class="id-info">
+                          <small class="id-field-label">NAME / 呼号</small>
+                          <h3>归处管理员</h3>
+                          <p class="id-role">记录员 <span>/ RECORD KEEPER</span></p>
+                          <dl>
+                            <div><dt>FILE NO.</dt><dd>HT-2026-001</dd></div>
+                            <div><dt>CLEARANCE</dt><dd>家庭成员及友人</dd></div>
+                            <div><dt>ISSUED</dt><dd>2026.12.16</dd></div>
+                          </dl>
+                        </div>
+                      </div>
+
+                      <div class="id-bottom">
+                        <div class="id-barcode" id="idBarcode" aria-hidden="true"></div>
+                        <div class="id-note">
+                          <small>IF FOUND, PLEASE RETURN TO</small>
+                          <b>最近的一盏亮着的灯</b>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 背面 -->
+                    <div class="id-face id-back">
+                      <div class="id-stripe" aria-hidden="true"></div>
+                      <div class="id-back-main">
+                        <div class="back-left">
+                          <small>TERMINAL CREED / 终端信条</small>
+                          <p class="back-quote">此心安处，<br />是吾乡。</p>
+                          <div class="back-tags"><span>FAMILY</span><span>POETRY</span><span>MEMORY</span></div>
+                        </div>
+                        <div class="back-right">
+                          <div class="back-seal" aria-hidden="true"><span>归</span><span>处</span></div>
+                          <div class="back-matrix" id="backMatrix" aria-hidden="true"></div>
+                          <small>HT / 2026</small>
+                        </div>
+                      </div>
+                      <div class="id-back-foot">
+                        <span>PROPERTY OF HEARTH TERMINAL</span>
+                        <span>KEEP THIS PASS CLOSE TO HOME</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="id-shadow" aria-hidden="true"></span>
+              </div>
+              <p class="id-hint">
+                <span class="hint-key">F</span>
+                <span class="hint-desktop">点击证件或按 <kbd>F</kbd> 翻面</span>
+                <span class="hint-mobile">点击证件翻面</span>
+                <span class="id-side" id="idSide">正面 / FRONT</span>
+              </p>
+            </div>
+
+            <div class="archive-copy reveal">
+              <p class="section-kicker">ABOUT THE KEEPER <span>//</span> 关于这台终端</p>
+              <h3>把日子存下来，<br />是我对抗遗忘的方式。</h3>
+              <p>
+                你好，欢迎来到「归处」。这里没有算法推荐，也没有访客统计，只有三样东西：一张饭桌背后的日常、几首读了很多遍的旧诗，以及一些没头没尾的念头。
+              </p>
+              <p>
+                站点里的名字、家庭档案与随想都是可替换的示例内容。你可以把它当成一个起点，改成自己的样子——换一个呼号，添一位家人，或者写下一篇只属于你的深夜。
+              </p>
+
+              <dl class="archive-stats">
+                <div><dt>FAMILY</dt><dd>03<small>位家人</small></dd></div>
+                <div><dt>POEMS</dt><dd>06<small>首诗笺</small></dd></div>
+                <div><dt>LOGS</dt><dd id="statLogCount">06<small>篇随想</small></dd></div>
+                <div><dt>TRACKERS</dt><dd>00<small>追踪脚本</small></dd></div>
+              </dl>
+
+              <ul class="terminal-rules">
+                <li><i aria-hidden="true"></i>无需登录，不读取任何个人数据</li>
+                <li><i aria-hidden="true"></i>随想仅保存于当前浏览器的本地存储</li>
+                <li><i aria-hidden="true"></i>支持键盘操作，并尊重“减少动态效果”偏好</li>
+              </ul>
+
+              <div class="archive-actions">
+                <button class="btn btn-dark" id="archiveCompose" type="button">
+                  <span class="plus" aria-hidden="true">＋</span>
+                  <span class="btn-label">写一条随想</span>
+                  <small>WRITE</small>
+                </button>
+                <a class="text-link" href="#poetry">去读一首诗 <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="#home">返回首页 <span aria-hidden="true">↑</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- 底部状态栏（终端常驻条：品牌 / 字幕 / 栏目 / 时钟）              -->
+    <!-- ================================================================ -->
+    <footer class="status-bar" id="statusBar" aria-label="终端状态栏">
+      <div class="sb-left">
+        <span class="sb-mark" aria-hidden="true">H</span>
+        <strong>HEARTH</strong>
+        <span class="sb-dim">OS V1.0.0</span>
+      </div>
+
+      <div class="sb-ticker" aria-hidden="true">
+        <div class="sb-track">
+          <span class="hl">此心安处是吾乡</span><i>✦</i>
+          <span>HOME IS WHERE THE HEART RESTS</span><i>✦</i>
+          <span class="hl">归处终端 · 家庭 / 诗词 / 随想</span><i>✦</i>
+          <span>HEARTH ARCHIVE / EST. 2026</span><i>✦</i>
+          <span>NO TRACKERS · NO COOKIES · NO ALGORITHM</span><i>✦</i>
+          <span class="hl">此心安处是吾乡</span><i>✦</i>
+          <span>HOME IS WHERE THE HEART RESTS</span><i>✦</i>
+          <span class="hl">归处终端 · 家庭 / 诗词 / 随想</span><i>✦</i>
+          <span>HEARTH ARCHIVE / EST. 2026</span><i>✦</i>
+          <span>NO TRACKERS · NO COOKIES · NO ALGORITHM</span><i>✦</i>
+        </div>
+      </div>
+
+      <div class="sb-right">
+        <span class="sb-item sb-hide-sm">FILE <b id="statusFile">00 / 04</b></span>
+        <span class="sb-item sb-hide-sm">NO TRACKERS</span>
+        <span class="sb-item">LOCAL <b id="footerClock">00:00:00</b></span>
+      </div>
+    </footer>
+    </div>
+    <!-- / .app -->
+
+    <!-- ================================================================ -->
+    <!-- 阅读器                                                           -->
+    <!-- ================================================================ -->
+    <div class="overlay" id="readerOverlay" hidden>
+      <div class="overlay-backdrop" data-close-reader></div>
+      <aside class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" tabindex="-1">
+        <header class="reader-head">
+          <div class="reader-id">
+            <span class="reader-code" id="readerCode">LOG-006</span>
+            <span class="slash">//</span>
+            <span id="readerDate">2026.12.14 23:48</span>
+          </div>
+          <button class="icon-btn" id="closeReader" type="button" aria-label="关闭阅读器">
+            <span>关闭</span><kbd>ESC</kbd><i aria-hidden="true">✕</i>
+          </button>
+        </header>
+        <div class="reader-scroll" id="readerScroll">
+          <div class="reader-meta" id="readerMeta"></div>
+          <h2 id="readerTitle"></h2>
+          <p class="reader-excerpt" id="readerExcerpt"></p>
+          <div class="reader-body" id="readerBody"></div>
+          <div class="reader-end">
+            <span>— END OF LOG —</span>
+            <span>归处终端 / HEARTH</span>
+          </div>
+        </div>
+        <footer class="reader-foot">
+          <button class="reader-nav" id="readerPrev" type="button"><span aria-hidden="true">←</span> 上一篇</button>
+          <button class="reader-delete" id="readerDelete" type="button" hidden>删除本地记录</button>
+          <button class="reader-nav" id="readerNext" type="button">下一篇 <span aria-hidden="true">→</span></button>
+        </footer>
+      </aside>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- 新建随想                                                         -->
+    <!-- ================================================================ -->
+    <div class="overlay overlay--center" id="composerOverlay" hidden>
+      <div class="overlay-backdrop" data-close-composer></div>
+      <div class="composer" role="dialog" aria-modal="true" aria-labelledby="composerTitle" tabindex="-1">
+        <header class="composer-head">
+          <div>
+            <p class="composer-kicker">NEW LOG <span>//</span> LOCAL ONLY</p>
+            <h2 id="composerTitle">写一条随想</h2>
+          </div>
+          <button class="icon-btn icon-btn--dark" id="closeComposer" type="button" aria-label="关闭新建随想">
+            <span>关闭</span><kbd>ESC</kbd><i aria-hidden="true">✕</i>
+          </button>
+        </header>
+        <form class="composer-form" id="composerForm" novalidate>
+          <label class="field">
+            <span class="field-label"><b>标题</b><small>TITLE</small></span>
+            <input id="noteTitle" name="title" type="text" maxlength="28" placeholder="给这段心事起个名字" autocomplete="off" required />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label"><b>分类</b><small>TAG</small></span>
+              <span class="select-wrap">
+                <select id="noteTag" name="tag">
+                  <option value="日常">日常</option>
+                  <option value="成长">成长</option>
+                  <option value="时间">时间</option>
+                  <option value="亲情">亲情</option>
+                </select>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label"><b>此刻心情</b><small>MOOD</small></span>
+              <input id="noteMood" name="mood" type="text" maxlength="4" value="晴" placeholder="晴 / 雨 / 有风" autocomplete="off" />
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label"><b>正文</b><small>CONTENT · 空一行分段</small></span>
+            <textarea id="noteBody" name="body" rows="8" maxlength="3000" placeholder="写点什么吧。不用有结论，也不用给别人看。" required></textarea>
+          </label>
+          <p class="form-error" id="composerError" role="alert" hidden></p>
+          <div class="composer-foot">
+            <span class="privacy-note"><i aria-hidden="true">◈</i> 仅保存在当前浏览器，不会上传到任何服务器</span>
+            <div class="composer-actions">
+              <button class="btn btn-ghost-dark" id="cancelComposer" type="button">取消</button>
+              <button class="btn btn-yellow" type="submit">
+                <span class="btn-label">写入终端</span><small>SAVE</small>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 提示条 -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  </body>
+</html>
