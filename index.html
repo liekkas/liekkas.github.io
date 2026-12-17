@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0b0d0e" />
     <meta
       name="description"
-      content="归处 HEARTH · 一个鹰角风格的个人终端：收录家庭档案、古典诗词与私人随想。此心安处，是吾乡。"
+      content="归处 HEARTH · 一个鹰角风格的个人终端：收录家庭档案、古典诗词与思绪飞扬。此心安处，是吾乡。"
     />
     <meta property="og:title" content="归处 HEARTH · 个人终端" />
     <meta property="og:description" content="把一家人的灯火、读过的诗和无人可说的念头，收进一台只属于自己的终端。" />
@@ -19,8 +19,8 @@
     <noscript>
       <style>.preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}</style>
     </noscript>
-    <script type="module" crossorigin src="./assets/index-CzmwMA3O.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DtgoFQk6.css">
+    <script type="module" crossorigin src="./assets/index-Btrr-BM6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C3pOfzSD.css">
   </head>
   <body>
     <!-- 启动画面 -->
@@ -63,7 +63,7 @@
       </nav>
 
       <div class="header-tools">
-        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="开启环境音效">
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="开启背景音乐">
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="sound-label">SOUND <b id="soundState">OFF</b></span>
         </button>
@@ -89,8 +89,8 @@
       <nav class="mobile-nav" aria-label="移动端导航">
         <a href="#home" data-menu-link><i>00</i><span>首页<small>HOME / 个人终端</small></span></a>
         <a href="#family" data-menu-link><i>01</i><span>家庭<small>FAMILY / 家庭档案</small></span></a>
-        <a href="#poetry" data-menu-link><i>02</i><span>诗词<small>VERSE / 诗笺藏本</small></span></a>
-        <a href="#log" data-menu-link><i>03</i><span>随想<small>LOG / 个人随想</small></span></a>
+        <a href="#poetry" data-menu-link><i>02</i><span>诗词<small>VERSE / 诗词荟萃</small></span></a>
+        <a href="#log" data-menu-link><i>03</i><span>随想<small>LOG / 思绪飞扬</small></span></a>
         <a href="#archive" data-menu-link><i>04</i><span>档案<small>ARCHIVE / 操作员档案</small></span></a>
       </nav>
       <div class="mobile-menu-foot">
@@ -203,27 +203,8 @@
               <span>HOMESTEAD ONLINE</span>
             </div>
             <div class="hud-spec hud-spec-b">
-              <span>03 FILES</span><span>06 POEMS</span><span>06 LOGS</span>
+              <span>03 FILES</span><span id="hudPoemCount">12 POEMS</span><span id="hudLogCount">06 LOGS</span>
             </div>
-          </div>
-        </div>
-
-        <div class="hero-dock" aria-label="终端索引">
-          <div class="dock-label">
-            <span class="crosshair" aria-hidden="true">⌖</span>
-            <div><strong>终端索引</strong><small>INDEX / SELECT</small></div>
-          </div>
-          <nav class="dock-track" aria-label="页面索引">
-            <span class="dock-line" aria-hidden="true"></span>
-            <a href="#home" data-dock="home" class="is-active"><i class="diamond"></i><span class="dock-no">00</span><b>首页</b></a>
-            <a href="#family" data-dock="family"><i class="diamond"></i><span class="dock-no">01</span><b>家庭</b></a>
-            <a href="#poetry" data-dock="poetry"><i class="diamond"></i><span class="dock-no">02</span><b>诗词</b></a>
-            <a href="#log" data-dock="log"><i class="diamond"></i><span class="dock-no">03</span><b>随想</b></a>
-            <a href="#archive" data-dock="archive"><i class="diamond"></i><span class="dock-no">04</span><b>档案</b></a>
-          </nav>
-          <div class="dock-meta">
-            <span>SELECT TO EXPLORE</span>
-            <span class="scroll-pulse" aria-hidden="true">↓</span>
           </div>
         </div>
       </section>
@@ -262,35 +243,30 @@
             <figure class="family-visual reveal">
               <div class="visual-frame">
                 <img
-                  src="./assets/family-dinner-lhcyG1of.webp"
-                  alt="暖黄色灯光下，一家三口围坐在小小的厨房餐桌前吃晚饭，窗外是雨后的城市灯火"
-                  width="1600"
-                  height="1003"
+                  src="./assets/family-photo-DCStOsw3.webp"
+                  alt="蓝天白云与山峦前，一家人在山间梯田观景台木栏旁的合影"
+                  width="1024"
+                  height="717"
                   loading="lazy"
                   decoding="async"
                 />
                 <div class="visual-topline">
                   <span><i class="rec-dot" aria-hidden="true"></i>LIVE ARCHIVE</span>
-                  <span>SCENE 01 / 19:42</span>
+                  <span>SCENE 01 / 16:18</span>
                 </div>
                 <span class="corner corner-tl" aria-hidden="true"></span>
                 <span class="corner corner-tr" aria-hidden="true"></span>
                 <span class="corner corner-bl" aria-hidden="true"></span>
                 <span class="corner corner-br" aria-hidden="true"></span>
-                <div class="visual-badge">
-                  <small>WARMTH</small>
-                  <b>98%</b>
-                  <span>灯火稳定</span>
-                </div>
                 <figcaption class="visual-caption">
                   <span class="cap-no">01</span>
-                  <p>镜头之外，是每天重复的那句：<strong>“洗手，吃饭。”</strong></p>
-                  <small>HOME / KITCHEN / DINNER</small>
+                  <p>镜头之内，是难得凑齐的一次同框：<strong>“都往中间靠一点。”</strong></p>
+                  <small class="warmth-tag"><i>WARMTH</i><b>98%</b><span>灯火稳定</span></small>
                 </figcaption>
               </div>
               <div class="visual-foot">
-                <span>FIG. 01 — 晚饭时间，家里最小的那张桌子</span>
-                <span>CAM-01 / 2026</span>
+                <span>FIG. 01 — 山风与云影里，一家人站在一起</span>
+                <span>HOME / MOUNTAIN / 2026</span>
               </div>
             </figure>
 
@@ -334,7 +310,7 @@
       </section>
 
       <!-- ================================================================ -->
-      <!-- 02 · 诗词存档                                                    -->
+      <!-- 02 · 诗词荟萃                                                    -->
       <!-- ================================================================ -->
       <section
         id="poetry"
@@ -356,22 +332,31 @@
             decoding="async"
           />
         </div>
-        <span class="poetry-watermark" aria-hidden="true">VERSE</span>
+        <div class="poetry-moon" aria-hidden="true">
+          <img
+            src="./assets/poetry-moon-C00plF4q.webp"
+            alt=""
+            width="1920"
+            height="1098"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
 
         <div class="section-inner">
           <header class="section-head section-head--light">
             <div class="section-head-main reveal">
               <span class="section-no" aria-hidden="true">02</span>
               <div>
-                <p class="section-kicker">VERSE ARCHIVE <span>//</span> FILE 02</p>
-                <h2 class="section-title" id="poetryTitle">诗词存档<span class="title-dot">。</span></h2>
+                <p class="section-kicker">VERSE COLLECTION <span>//</span> FILE 02</p>
+                <h2 class="section-title" id="poetryTitle">诗词荟萃<span class="title-dot">。</span></h2>
               </div>
             </div>
             <div class="section-head-side reveal">
               <p class="section-desc">
-                读过的诗，会在某个时刻替你说话。六首关于归途、灯火与亲人的旧诗，写于几百年前，却比我们更懂得说想念。
+                读过的诗，会在某个时刻替你说话。那些关于归途、灯火与亲人的旧诗，写于几百年前，却比我们更懂得说想念。
               </p>
-              <p class="section-micro"><i></i>06 POEMS / 03 MOODS / PAPER EDITION</p>
+              <p class="section-micro"><i></i><span id="poemMicro">12 POEMS / 04 MOODS / PAPER EDITION</span></p>
             </div>
           </header>
 
@@ -380,6 +365,12 @@
               <div class="filter-row" id="poemFilters" role="group" aria-label="按主题筛选诗篇"></div>
 
               <ol class="poem-list" id="poemList" aria-label="诗篇列表"></ol>
+
+              <div class="poem-pager" id="poemPager" role="group" aria-label="诗单分页" hidden>
+                <button class="pager-btn" id="poemPrevPage" type="button" aria-label="上一页">←</button>
+                <span class="pager-info" aria-live="polite">PAGE <b id="poemPage">01</b> / <span id="poemPages">01</span></span>
+                <button class="pager-btn" id="poemNextPage" type="button" aria-label="下一页">→</button>
+              </div>
 
               <div class="poem-note">
                 <div class="note-head">
@@ -395,7 +386,7 @@
                   <button class="btn btn-outline-light" id="prevPoem" type="button" aria-label="上一首诗">
                     <span aria-hidden="true">←</span> 上一首
                   </button>
-                  <span class="poem-counter"><b id="poemIndex">01</b> / <span id="poemTotal">06</span></span>
+                  <span class="poem-counter"><b id="poemIndex">01</b> / <span id="poemTotal">12</span></span>
                   <button class="btn btn-outline-light" id="nextPoem" type="button" aria-label="下一首诗">
                     下一首 <span aria-hidden="true">→</span>
                   </button>
@@ -409,7 +400,6 @@
             </aside>
 
             <div class="poem-stage reveal">
-              <div class="poem-backplate" aria-hidden="true"></div>
               <article class="poem-sheet" id="poemSheet" aria-live="polite" aria-atomic="true"></article>
               <div class="poem-stage-foot">
                 <span><i aria-hidden="true">◆</i> 诗笺 · 归处藏本</span>
@@ -421,7 +411,7 @@
       </section>
 
       <!-- ================================================================ -->
-      <!-- 03 · 个人随想                                                    -->
+      <!-- 03 · 思绪飞扬（只读随想）                                       -->
       <!-- ================================================================ -->
       <section
         id="log"
@@ -440,14 +430,14 @@
               <span class="section-no" aria-hidden="true">03</span>
               <div>
                 <p class="section-kicker">THOUGHT LOG <span>//</span> FILE 03</p>
-                <h2 class="section-title" id="logTitle">个人随想<span class="title-dot">。</span></h2>
+                <h2 class="section-title" id="logTitle">思绪飞扬<span class="title-dot">。</span></h2>
               </div>
             </div>
             <div class="section-head-side reveal">
               <p class="section-desc">
-                一些没有结论的句子，被留在这里。点击任意一条展开阅读；你也可以写下自己的随想——它只会保存在当前浏览器里。
+                一些没有结论的句子，被留在这里。点击任意一条展开阅读。
               </p>
-              <p class="section-micro"><i></i>LOCAL-FIRST JOURNAL / NO CLOUD / NO TRACKING</p>
+              <p class="section-micro"><i></i>READ-ONLY JOURNAL / NO CLOUD / NO TRACKING</p>
             </div>
           </header>
 
@@ -461,11 +451,6 @@
                     <input id="logSearch" type="search" placeholder="搜索标题或正文…" autocomplete="off" aria-label="搜索随想" />
                     <kbd>/</kbd>
                   </label>
-                  <button class="btn btn-yellow btn-compose" id="openComposer" type="button">
-                    <span class="plus" aria-hidden="true">＋</span>
-                    <span class="btn-label">新建随想</span>
-                    <small>WRITE</small>
-                  </button>
                 </div>
               </div>
 
@@ -506,14 +491,9 @@
                   <div><dt>WEATHER</dt><dd>窗外有雨 / 心里有灯</dd></div>
                   <div>
                     <dt>ARCHIVE</dt>
-                    <dd><span id="logCount">06</span> 条存档 / <span id="localCount">00</span> 条本机</dd>
+                    <dd><span id="logCount">06</span> 条存档</dd>
                   </div>
                 </dl>
-              </div>
-
-              <div class="aside-note">
-                <span class="note-tag">NOTE</span>
-                <p>随想默认只保存在这台设备。清理浏览器数据前，记得把想留下的文字复制走。</p>
               </div>
             </aside>
           </div>
@@ -574,15 +554,24 @@
                       </div>
 
                       <div class="id-main">
-                        <div class="id-photo" aria-hidden="true">
-                          <span class="id-photo-grid"></span>
-                          <span class="id-photo-scan"></span>
-                          <b>H</b>
-                          <small>HT-001</small>
+                        <div class="id-photo">
+                          <img
+                            class="id-photo-img"
+                            src="./assets/operator-portrait-B5s-Z__l.webp"
+                            alt="暮色有光（SeanZeng）的证件照"
+                            width="480"
+                            height="800"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <span class="id-photo-grid" aria-hidden="true"></span>
+                          <span class="id-photo-scan" aria-hidden="true"></span>
+                          <small aria-hidden="true">HT-001</small>
                         </div>
                         <div class="id-info">
-                          <small class="id-field-label">NAME / 呼号</small>
-                          <h3>归处管理员</h3>
+                          <small class="id-field-label">NAME / 姓名</small>
+                          <h3>暮色有光</h3>
+                          <p class="id-en">SeanZeng</p>
                           <p class="id-role">记录员 <span>/ RECORD KEEPER</span></p>
                           <dl>
                             <div><dt>FILE NO.</dt><dd>HT-2026-001</dd></div>
@@ -639,29 +628,21 @@
               <p>
                 你好，欢迎来到「归处」。这里没有算法推荐，也没有访客统计，只有三样东西：一张饭桌背后的日常、几首读了很多遍的旧诗，以及一些没头没尾的念头。
               </p>
-              <p>
-                站点里的名字、家庭档案与随想都是可替换的示例内容。你可以把它当成一个起点，改成自己的样子——换一个呼号，添一位家人，或者写下一篇只属于你的深夜。
-              </p>
 
               <dl class="archive-stats">
-                <div><dt>FAMILY</dt><dd>03<small>位家人</small></dd></div>
-                <div><dt>POEMS</dt><dd>06<small>首诗笺</small></dd></div>
+                <div><dt>FAMILY</dt><dd>04<small>位家人</small></dd></div>
+                <div><dt>POEMS</dt><dd><span id="statPoemCount">12</span><small>首诗笺</small></dd></div>
                 <div><dt>LOGS</dt><dd id="statLogCount">06<small>篇随想</small></dd></div>
                 <div><dt>TRACKERS</dt><dd>00<small>追踪脚本</small></dd></div>
               </dl>
 
               <ul class="terminal-rules">
                 <li><i aria-hidden="true"></i>无需登录，不读取任何个人数据</li>
-                <li><i aria-hidden="true"></i>随想仅保存于当前浏览器的本地存储</li>
+                <li><i aria-hidden="true"></i>随想来自只读数据文件，按年份归档展示</li>
                 <li><i aria-hidden="true"></i>支持键盘操作，并尊重“减少动态效果”偏好</li>
               </ul>
 
               <div class="archive-actions">
-                <button class="btn btn-dark" id="archiveCompose" type="button">
-                  <span class="plus" aria-hidden="true">＋</span>
-                  <span class="btn-label">写一条随想</span>
-                  <small>WRITE</small>
-                </button>
                 <a class="text-link" href="#poetry">去读一首诗 <span aria-hidden="true">↗</span></a>
                 <a class="text-link" href="#home">返回首页 <span aria-hidden="true">↑</span></a>
               </div>
@@ -733,69 +714,16 @@
         </div>
         <footer class="reader-foot">
           <button class="reader-nav" id="readerPrev" type="button"><span aria-hidden="true">←</span> 上一篇</button>
-          <button class="reader-delete" id="readerDelete" type="button" hidden>删除本地记录</button>
           <button class="reader-nav" id="readerNext" type="button">下一篇 <span aria-hidden="true">→</span></button>
         </footer>
       </aside>
     </div>
 
-    <!-- ================================================================ -->
-    <!-- 新建随想                                                         -->
-    <!-- ================================================================ -->
-    <div class="overlay overlay--center" id="composerOverlay" hidden>
-      <div class="overlay-backdrop" data-close-composer></div>
-      <div class="composer" role="dialog" aria-modal="true" aria-labelledby="composerTitle" tabindex="-1">
-        <header class="composer-head">
-          <div>
-            <p class="composer-kicker">NEW LOG <span>//</span> LOCAL ONLY</p>
-            <h2 id="composerTitle">写一条随想</h2>
-          </div>
-          <button class="icon-btn icon-btn--dark" id="closeComposer" type="button" aria-label="关闭新建随想">
-            <span>关闭</span><kbd>ESC</kbd><i aria-hidden="true">✕</i>
-          </button>
-        </header>
-        <form class="composer-form" id="composerForm" novalidate>
-          <label class="field">
-            <span class="field-label"><b>标题</b><small>TITLE</small></span>
-            <input id="noteTitle" name="title" type="text" maxlength="28" placeholder="给这段心事起个名字" autocomplete="off" required />
-          </label>
-          <div class="field-row">
-            <label class="field">
-              <span class="field-label"><b>分类</b><small>TAG</small></span>
-              <span class="select-wrap">
-                <select id="noteTag" name="tag">
-                  <option value="日常">日常</option>
-                  <option value="成长">成长</option>
-                  <option value="时间">时间</option>
-                  <option value="亲情">亲情</option>
-                </select>
-              </span>
-            </label>
-            <label class="field">
-              <span class="field-label"><b>此刻心情</b><small>MOOD</small></span>
-              <input id="noteMood" name="mood" type="text" maxlength="4" value="晴" placeholder="晴 / 雨 / 有风" autocomplete="off" />
-            </label>
-          </div>
-          <label class="field">
-            <span class="field-label"><b>正文</b><small>CONTENT · 空一行分段</small></span>
-            <textarea id="noteBody" name="body" rows="8" maxlength="3000" placeholder="写点什么吧。不用有结论，也不用给别人看。" required></textarea>
-          </label>
-          <p class="form-error" id="composerError" role="alert" hidden></p>
-          <div class="composer-foot">
-            <span class="privacy-note"><i aria-hidden="true">◈</i> 仅保存在当前浏览器，不会上传到任何服务器</span>
-            <div class="composer-actions">
-              <button class="btn btn-ghost-dark" id="cancelComposer" type="button">取消</button>
-              <button class="btn btn-yellow" type="submit">
-                <span class="btn-label">写入终端</span><small>SAVE</small>
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-
     <!-- 提示条 -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- 背景音乐：点击顶部 SOUND 后才开始加载与播放 -->
+    <audio id="bgm" preload="none" loop src="./assets/silence-is-gold-D_meIepp.mp3"></audio>
 
   </body>
 </html>
