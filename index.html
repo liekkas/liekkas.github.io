@@ -19,8 +19,8 @@
     <noscript>
       <style>.preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}</style>
     </noscript>
-    <script type="module" crossorigin src="./assets/index-C14t0bK6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C3pOfzSD.css">
+    <script type="module" crossorigin src="./assets/index-CchKr8va.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BWT8PXC2.css">
   </head>
   <body>
     <!-- 启动画面 -->
@@ -717,6 +717,33 @@
           <button class="reader-nav" id="readerNext" type="button">下一篇 <span aria-hidden="true">→</span></button>
         </footer>
       </aside>
+    </div>
+
+    <!-- 诗词分享图预览                                                  -->
+    <!-- ================================================================ -->
+    <div class="overlay overlay--center" id="shareOverlay" hidden>
+      <div class="overlay-backdrop" data-close-share></div>
+      <div class="share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" tabindex="-1">
+        <header class="share-head">
+          <div>
+            <p class="share-kicker">SHARE CARD <span>//</span> 分享图预览</p>
+            <h2 id="shareTitle">诗笺分享图</h2>
+          </div>
+          <button class="icon-btn" id="closeShare" type="button" aria-label="关闭分享图预览">
+            <span>关闭</span><kbd>ESC</kbd><i aria-hidden="true">✕</i>
+          </button>
+        </header>
+        <div class="share-preview" id="sharePreview">
+          <img id="shareImage" alt="诗词分享图预览" />
+        </div>
+        <footer class="share-foot">
+          <div class="share-actions">
+            <a class="btn btn-yellow" id="shareDownload" href="#" download="hearth-verse.png">
+              <span class="btn-label">保存图片</span><small>PNG</small>
+            </a>
+          </div>
+        </footer>
+      </div>
     </div>
 
     <!-- 提示条 -->
